@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>HCSiG</title>
+		%sveltekit.head%
+		<!-- 기존 게임 CSS -->
+		<link rel="stylesheet" href="/style.css" />
+		<!-- Firebase -->
+		<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+		<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+		<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+		<script src="/firebase-config.js"></script>
+		<!-- 게임 모듈 (순서 중요) -->
+		<script src="/auth.js"></script>
+		<script src="/cloudSave.js"></script>
+		<script src="/hcsig-api.js"></script>
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+		<!-- 기존 게임 코어 (body 끝에 로드) -->
+		<script src="/app-core.js"></script>
+		<script src="/app-ui.js"></script>
+		<script src="/liveOps.js"></script>
+		<script src="/bgm.js"></script>
+	</body>
+</html>
